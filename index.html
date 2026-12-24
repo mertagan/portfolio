@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mert Agan, Motion Graphics, Brand and UX Designer</title>
+<link rel="canonical" href="https://www.mertagan.com/">
+<meta name="description" content="Mert Agan is a motion graphics, brand and UX designer in Toronto.">
+<meta property="og:title" content="Mert Agan, Motion Graphics, Brand and UX Designer">
+<meta property="og:description" content="Reel, motion, brand and print, and UX work. Toronto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.mertagan.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://www.mertagan.com/img/og.jpg">
+<meta name="theme-color" content="#ffffff">
+<script src="theme.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%235B3DF5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,900&display=swap" rel="stylesheet">
+<style>
+/* White sheet, black type, one violet full stop. In the dark theme, the reel's own colours. Same type as the resume and the reel.
+   Captions in a narrow left column, work in the wide right one, nothing cropped. */
+:root{--paper:#fff;--ink:#111216;--grey:#6A6D76;--line:#D9DADF;--stage:#F0F0F0;--dot:#5B3DF5;--sheet:none;
+  --f:"Inter",Helvetica,Arial,sans-serif;--m:clamp(18px,2.4vw,40px);--g:clamp(8px,1.1vw,18px);color-scheme:light}
+/* dark follows the system; the switch in the header sets data-mode and wins */
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]){--paper:#14151A;--ink:#F5F5F7;--grey:#9DA0AB;--line:#30323B;--stage:#22242B;--dot:#7C63FF;--sheet:brightness(.94);color-scheme:dark}}
+:root[data-mode="dark"]{--paper:#14151A;--ink:#F5F5F7;--grey:#9DA0AB;--line:#30323B;--stage:#22242B;--dot:#7C63FF;--sheet:brightness(.94);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--f)}
+img,video{display:block;width:100%;height:auto}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+ul{list-style:none}
+h2,h3{font-weight:500}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--dot)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.intro{position:relative}
+.stage{position:relative;overflow:hidden;background:var(--paper)}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding:var(--m)}
+.top nav{display:flex;align-items:flex-start;gap:clamp(14px,1.8vw,28px)}
+.top a{text-decoration:none}
+.mode:hover{color:var(--dot)}
+.top .mode{margin-left:clamp(4px,1.8vw,28px)}
+.name{font-weight:900;font-size:calc((100vw - 2*var(--m))/5.08);line-height:.8;letter-spacing:-.035em;white-space:nowrap;padding:clamp(90px,24vh,260px) var(--m) .26em;margin-left:-.055em}
+.stop{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--dot);margin-left:.045em;vertical-align:baseline}
+.film{position:relative;background:#14151A}
+.film video{aspect-ratio:16/9}
+.wash{display:none}
+.zoom .first{position:absolute;max-width:none}
+.zoom .film{background:var(--paper)}
+.zoom .film.loud{background:#14151A}
+.sound{position:absolute;z-index:3;left:var(--m);bottom:var(--m);background:var(--ink);color:var(--paper);padding:.55em .9em .6em}
+.sound:hover{background:var(--dot);color:#fff}
+.film.loud video{object-fit:contain!important}
+/* with script on: the page zooms through the full stop into the reel */
+.zoom .intro{height:270vh}
+.zoom .stage{position:sticky;top:0;height:100vh;height:100svh}
+.zoom .top{position:absolute;inset:0 0 auto 0}
+.zoom .name{position:absolute;left:0;bottom:0;padding-top:0}
+.zoom .film{position:absolute;inset:0;clip-path:circle(0 at 50% 50%)}
+.zoom .film video{width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.zoom .wash{display:block;position:absolute;inset:0;background:var(--dot);pointer-events:none}
+@media (max-aspect-ratio:1/1){.zoom .film video{object-fit:contain}}
+</style>
+<div class="intro" id="intro">
+  <div class="stage" id="stage">
+    <header class="top" id="top">
+      <p>Motion Graphics, Brand and UX Designer<br>Toronto</p>
+      <nav aria-label="Main"><a href="#motion">Motion</a><a href="#brand">Brand</a><a href="#ux">UX</a><a href="#about">About</a><a href="#contact">Contact</a><button class="mode" type="button" data-switch hidden></button></nav>
+    </header>
+    <h1 class="name" id="name">Mert Agan<button class="stop" id="stop" type="button" aria-label="Go to the reel"></button></h1>
+    <div class="film" id="film">
+      <video id="reel" muted playsinline loop preload="auto" poster="img/loop-first.jpg" src="media/loop.mp4" aria-label="Mert Agan reel, 2026"></video>
+      <img class="first" id="first" src="img/loop-first.jpg" alt="" hidden>
+      <div class="wash" id="wash"></div>
+      <button class="sound" id="sound" type="button">Play reel with sound</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.part{padding:clamp(80px,11vw,190px) var(--m) 0}
+.part>h2{font-size:clamp(2rem,4.6vw,4.4rem);line-height:1;letter-spacing:-.035em;margin-bottom:clamp(28px,4vw,64px)}
+.job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:18px clamp(20px,3vw,56px);border-top:1px solid var(--ink);padding-top:14px}
+.job+.job{margin-top:clamp(64px,9vw,150px)}
+.cap{position:sticky;top:18px;align-self:start;display:grid;gap:10px;max-width:34ch}
+.cap h3{line-height:1.3}
+.cap p{color:var(--grey)}
+.row{display:grid;gap:var(--g)}
+.row+.row{margin-top:var(--g)}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sheet{background:var(--stage);gap:0}
+@media (max-width:760px){
+  .job{grid-template-columns:minmax(0,1fr)}
+  .cap{position:static;max-width:60ch}
+  .c4{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .c5{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+</style>
+<main>
+<section class="part" id="motion">
+  <h2>Motion</h2>
+
+  <article class="job">
+    <div class="cap">
+      <h3>Samsung Galaxy Note 3 + Gear</h3>
+      <p>Rich-media campaign on MSN, made at RAM Istanbul. I was a motion graphic designer on the team.</p>
+      <p>Silver MIXX Award, 2014. 11% interaction rate, 50 seconds average dwell time.</p>
+    </div>
+    <video controls playsinline preload="none" poster="img/samsung-poster.jpg" src="media/samsung.mp4" width="640" height="368" aria-label="Samsung case film"></video>
+  </article>
+
+  <article class="job">
+    <div class="cap">
+      <h3>Yeditepe University × Alibaba</h3>
+      <p>Type-only promo for an online talk by Alibaba’s Turkey country manager, April 2020.</p>
+    </div>
+    <video controls loop muted playsinline preload="none" data-auto poster="img/alibaba-poster.jpg" src="media/alibaba.mp4" width="900" height="900" style="max-width:min(100%,82vh)" aria-label="Kinetic typography promo, in Turkish"></video>
+  </article>
+</section>
+
+<section class="part" id="brand">
+  <h2>Brand and print</h2>
+
+  <article class="job">
+    <div class="cap">
+      <h3>“Nerede? Yeditepe’de”</h3>
+      <p>Student recruitment posters for Yeditepe University. The line asks where a subject is, and answers: at Yeditepe.</p>
+      <p>Research, design, art, law, communication, innovation, business, health.</p>
+    </div>
+    <div>
+      <div class="row c3">
+        <img src="img/poster-research.webp" width="720" height="1008" alt="Poster: Araştırma nerede? Yeditepe’de">
+        <img src="img/poster-design.webp" width="720" height="1008" alt="Poster: Tasarım nerede? Yeditepe’de">
+        <img src="img/poster-art.webp" width="720" height="1008" alt="Poster: Sanat nerede? Yeditepe’de">
+      </div>
+      <div class="row c5" id="five">
+        <img loading="lazy" src="img/poster-law.webp" width="720" height="1008" alt="Poster: Hukuk eğitimi nerede? Yeditepe’de">
+        <img loading="lazy" src="img/poster-communication.webp" width="720" height="1008" alt="Poster: İletişim nerede? Yeditepe’de">
+        <img loading="lazy" src="img/poster-innovation.webp" width="720" height="1008" alt="Poster: İnovasyon nerede? Yeditepe’de">
+        <img loading="lazy" src="img/poster-business.webp" width="720" height="1008" alt="Poster: İş dünyası nerede? Yeditepe’de">
+        <img loading="lazy" src="img/poster-health.webp" width="720" height="1008" alt="Poster: Sağlık nerede? Yeditepe’de">
+      </div>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="cap">
+      <h3>Campus illustrations</h3>
+      <p>Isometric drawings of the Yeditepe campus. The social facilities building, the fine arts building, and the whole site.</p>
+    </div>
+    <div>
+      <div class="row c2">
+        <img loading="lazy" src="img/iso-1.webp" width="1500" height="1504" alt="Isometric drawing of the social facilities building with a pool terrace">
+        <img loading="lazy" src="img/iso-2.webp" width="1500" height="1504" alt="Isometric drawing of the fine arts building among trees">
+      </div>
+      <div class="row"><img loading="lazy" src="img/campus.webp" width="2000" height="1158" alt="Isometric map of the whole campus"></div>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="cap">
+      <h3>Faculty brochures</h3>
+      <p>A tri-fold for each Yeditepe faculty and school, thirteen in total. Every faculty has its own colour.</p>
+    </div>
+    <div>
+      <div class="row c4 sheet">
+        <img loading="lazy" src="img/cover-education.webp" width="620" height="590" alt="Education brochure">
+        <img loading="lazy" src="img/cover-arts.webp" width="620" height="590" alt="Arts and sciences brochure">
+        <img loading="lazy" src="img/cover-finearts.webp" width="620" height="590" alt="Fine arts brochure">
+        <img loading="lazy" src="img/cover-law.webp" width="620" height="590" alt="Law brochure">
+        <img loading="lazy" src="img/cover-economy.webp" width="620" height="590" alt="Economy brochure">
+        <img loading="lazy" src="img/cover-communication.webp" width="620" height="590" alt="Communication brochure">
+        <img loading="lazy" src="img/cover-architecture.webp" width="620" height="590" alt="Architecture brochure">
+        <img loading="lazy" src="img/cover-engineering.webp" width="620" height="590" alt="Engineering brochure">
+        <img loading="lazy" src="img/cover-computer.webp" width="620" height="590" alt="Computer and information sciences brochure">
+        <img loading="lazy" src="img/cover-commerce.webp" width="620" height="590" alt="Commerce brochure">
+        <img loading="lazy" src="img/cover-medicine.webp" width="620" height="590" alt="Medicine brochure">
+        <img loading="lazy" src="img/cover-applied.webp" width="620" height="590" alt="Applied sciences brochure">
+      </div>
+      <div class="row c2 sheet" style="margin-top:0">
+        <img loading="lazy" src="img/spread-outer.webp" width="1290" height="710" alt="Communication brochure, outside">
+        <img loading="lazy" src="img/spread-inner.webp" width="1290" height="710" alt="Communication brochure, inside">
+      </div>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="cap">
+      <h3>Program icons</h3>
+      <p>An icon for every faculty and program at Yeditepe, in the faculty colours.</p>
+    </div>
+    <img loading="lazy" style="filter:var(--sheet)" src="img/icons.webp" width="1700" height="1020" alt="Sixty line icons, from nutrition to dentistry">
+  </article>
+
+  <article class="job">
+    <div class="cap">
+      <h3>Events and fairs</h3>
+      <p>Banners and wall graphics for the university hall. An expo stand, as drawn and as built.</p>
+    </div>
+    <div>
+      <div class="row c2">
+        <img loading="lazy" src="img/venue-1.webp" width="1600" height="1200" alt="Hanging banners in the university sports hall">
+        <img loading="lazy" src="img/venue-2.webp" width="1600" height="1200" alt="The sports hall from the other side during installation">
+      </div>
+      <div class="row" id="stand">
+        <img loading="lazy" src="img/expo-1.webp" width="1500" height="1074" alt="Expo stand drawing with dimensions">
+        <img loading="lazy" src="img/expo-2.webp" width="512" height="429" alt="The finished stand with staff behind the counter">
+      </div>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="cap">
+      <h3>Campus mug</h3>
+      <p>Yeditepe’s landmarks, drawn as one wrap-around illustration.</p>
+    </div>
+    <img loading="lazy" src="img/mug.webp" width="1500" height="968" alt="Two mugs with an illustrated campus">
+  </article>
+
+  <article class="job">
+    <div class="cap">
+      <h3>Pharmabor, Dermobor</h3>
+      <p>Label for Pharmabor Curcumin. Logo and packaging for Dermobor.</p>
+    </div>
+    <div class="row" id="pack">
+      <img loading="lazy" src="img/curcumin.webp" width="1486" height="991" alt="Pharmabor Curcumin bottle">
+      <img loading="lazy" src="img/dermobor.webp" width="1386" height="1498" alt="Dermobor logo with a helix as the letter o">
+    </div>
+  </article>
+</section>
+
+<style>
+#five{margin-top:var(--g)}
+#stand{grid-template-columns:minmax(0,1.3966fr) minmax(0,1.1935fr)}
+#pack{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:center}
+@media (max-width:760px){#five{grid-template-columns:repeat(5,minmax(0,1fr))}#stand,#pack{grid-template-columns:minmax(0,1fr)}#pack img:last-child{width:60%;margin-inline:auto}}
+.phones{background:var(--stage);display:flex;justify-content:center;align-items:center;gap:clamp(10px,3vw,56px);padding:clamp(24px,5vw,84px) clamp(12px,3vw,56px)}
+.phones img{width:auto;height:auto;min-width:0}
+.phones.three img{flex:var(--a) 1 0;max-width:calc(var(--a)*520px)}
+.phones.four img{width:21%}
+</style>
+<section class="part" id="ux">
+  <h2>UX</h2>
+
+  <article class="job">
+    <div class="cap">
+      <h3>Courier Ecosystem</h3>
+      <p>An app for couriers who deliver for DoorDash, Uber Eats and Instacart in the same shift. Interviews, survey, prototype, usability tests and branding.</p>
+      <p>Capstone, Humber Polytechnic, 2026.</p>
+      <p><a href="courier.html" style="color:var(--ink)">Read the case study</a></p>
+    </div>
+    <div class="phones three">
+      <img loading="lazy" style="--a:0.609" src="img/courier-1.webp" width="444" height="729" alt="Home: map and platform switches">
+      <img loading="lazy" style="--a:0.767" src="img/courier-2.webp" width="559" height="729" alt="New order: route, pay, accept or decline">
+      <img loading="lazy" style="--a:0.7925" src="img/courier-3.webp" width="722" height="911" alt="Profile: hours, earnings, hourly rate">
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="cap">
+      <h3>FocusFlow</h3>
+      <p>A focus timer and task list in one app.</p>
+      <p><a style="color:var(--ink)" target="_blank" rel="noopener" href="https://www.figma.com/proto/H4P6bllVZSdaG3ec8FhibA/FocusFlow?node-id=1-2&amp;t=LeAhwjEiux3aAPjR-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A2">Try the prototype in Figma</a></p>
+    </div>
+    <div class="phones four">
+      <img loading="lazy" src="img/ff-home.webp" width="632" height="1292" alt="FocusFlow home">
+      <img loading="lazy" src="img/ff-focus.webp" width="632" height="1292" alt="FocusFlow focus mode">
+      <img loading="lazy" src="img/ff-tasks.webp" width="632" height="1292" alt="FocusFlow tasks">
+      <img loading="lazy" src="img/ff-stats.webp" width="632" height="1292" alt="FocusFlow statistics">
+    </div>
+  </article>
+</section>
+
+<style>
+.me{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(20px,3vw,56px)}
+.me .say{font-size:clamp(1.25rem,2.1vw,2rem);line-height:1.32;letter-spacing:-.018em;max-width:30em}
+.me .say p+p{margin-top:.8em}
+.cv{margin-top:clamp(36px,5vw,80px);max-width:52rem}
+.cv li{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,1fr);gap:0 20px;padding:9px 0;border-top:1px solid var(--line)}
+.cv span:first-child,.cv span:last-child{color:var(--grey)}
+.cv span:first-child{font-variant-numeric:tabular-nums}
+@media (max-width:760px){.me{grid-template-columns:minmax(0,1fr)}.me>img{max-width:420px}.cv li{grid-template-columns:6.5em minmax(0,1fr)}.cv span:last-child{grid-column:2}}
+.end{padding:clamp(90px,13vw,220px) var(--m) var(--m)}
+.end .mail{display:block;font-weight:500;font-size:clamp(1.55rem,6.6vw,7rem);line-height:1.05;letter-spacing:-.045em;text-decoration:none;margin-left:-.04em}
+.end .mode{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.end div{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:clamp(20px,3vw,44px)}
+</style>
+<section class="part" id="about">
+  <h2>About</h2>
+  <div class="me">
+    <img loading="lazy" src="img/mert.webp" width="1000" height="1333" alt="Mert Agan">
+    <div>
+      <div class="say">
+        <p>I’m a motion graphics and brand designer from Istanbul, now in Toronto. I started at an ad agency, then ran design at Yeditepe University for ten years.</p>
+        <p>I finished the UX Design graduate certificate at Humber in 2026. I speak Turkish, English, Italian and some Spanish.</p>
+      </div>
+      <ul class="cv">
+        <li><span>2025–2026</span><span>UX Design, graduate certificate</span><span>Humber Polytechnic, Toronto</span></li>
+        <li><span>2024–2025</span><span>Motion Graphic Designer</span><span>Gedik Holding, Istanbul</span></li>
+        <li><span>2019–2021</span><span>Master’s, Visual Communication Design</span><span>Yeditepe University</span></li>
+        <li><span>2014–2024</span><span>Head Designer, Motion Graphic Designer</span><span>Yeditepe University, Istanbul</span></li>
+        <li><span>2012–2014</span><span>Motion Graphic Designer</span><span>RAM Istanbul</span></li>
+        <li><span>2008–2012</span><span>Bachelor’s, Visual Communication Design</span><span>Yeditepe University</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end" id="contact">
+  <a class="mail" href="mailto:contact@mertagan.com">contact@mertagan.com</a>
+  <div><a href="Mert-Agan-Resume.pdf">Resume, PDF</a><a href="#intro">Back to top</a><button class="mode" type="button" data-switch="mode" hidden></button></div>
+</footer>
+
+<script>
+(function(){
+  var d=document, $=function(i){return d.getElementById(i)};
+  var intro=$('intro'), stage=$('stage'), name=$('name'), stop=$('stop'), film=$('film'), wash=$('wash'), first=$('first'), top=$('top'), sound=$('sound'), reel=$('reel');
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var LOOP='media/loop.mp4', FULL='media/reel.mp4', loud=false;
+
+  function go(){ var p=reel.play(); if(p&&p.catch)p.catch(function(){}) }
+  function quiet(){ loud=false; film.classList.remove('loud'); reel.muted=true; reel.controls=false; reel.loop=true; reel.src=LOOP; sound.hidden=false; }
+  function run(){ if(!loud&&!calm) go() }
+  reel.addEventListener('ended',function(){ if(loud){ quiet(); run() } });
+  sound.addEventListener('click',function(){
+    loud=true; film.classList.add('loud'); reel.loop=false; reel.muted=false; reel.controls=true; reel.src=FULL; sound.hidden=true; go();
+  });
+
+  if(!calm){
+    d.documentElement.classList.add('zoom'); first.hidden=false; reel.style.visibility='hidden';
+    var c={x:0,y:0,r:1}, S=1, W=1, H=1, ring=1, travel=1, tick=false, open=false;
+    var measure=function(){
+      name.style.transform='none'; name.style.visibility='';
+      W=stage.clientWidth; H=stage.clientHeight;
+      var s=stage.getBoundingClientRect(), b=stop.getBoundingClientRect();
+      c.x=b.left-s.left+b.width/2; c.y=b.top-s.top+b.height/2; c.r=b.width/2;
+      S=Math.hypot(W,H)/2*1.03/c.r;
+      // radius of the outer ring in the first frame of the film, as it is drawn on this screen
+      var vw=W<=H?W:Math.max(W,H*16/9), vh=vw*9/16;
+      ring=.49*vh;
+      first.style.width=vw+'px'; first.style.left=(W-vw)/2+'px'; first.style.top=(H-vh)/2+'px';
+      var n=name.getBoundingClientRect();
+      name.style.transformOrigin=(c.x-(n.left-s.left))+'px '+(c.y-(n.top-s.top))+'px';
+      travel=(intro.offsetHeight-H)*.8;
+      draw();
+    };
+    var draw=function(){
+      tick=false;
+      var p=Math.min(1,Math.max(0,-intro.getBoundingClientRect().top/travel));
+      var e=Math.pow(p,1.35), k=Math.exp(Math.log(S)*e), t=p*p*(3-2*p);
+      var x=c.x+(W/2-c.x)*t, y=c.y+(H/2-c.y)*t;
+      name.style.transform='translate('+(x-c.x)+'px,'+(y-c.y)+'px) scale('+k+')';
+      name.style.visibility=p>=1?'hidden':'';
+      film.style.clipPath=p>=1?'none':'circle('+((c.r+.5)*k)+'px at '+x+'px '+y+'px)';
+      // the first frame rides on the full stop, so its rings fill the dot until the dot is bigger than they are
+      first.style.transform='translate('+(x-W/2)+'px,'+(y-H/2)+'px) scale('+Math.min(1,(c.r+.5)*k*1.02/ring)+')';
+      film.style.pointerEvents=p>.95?'':'none';
+      wash.style.opacity=Math.max(0,1-Math.max(0,p-.05)/.25);
+      top.style.opacity=Math.max(0,1-p*5); top.style.visibility=p>.2?'hidden':'';
+      sound.style.opacity=p>.97?1:0;
+      if(p>=.97&&!open){ open=true; try{reel.currentTime=0}catch(e){} run(); reel.style.visibility=''; first.style.visibility='hidden'; }
+      if(p<.97&&open){ open=false; first.style.visibility=''; reel.style.visibility='hidden'; if(loud) quiet(); reel.pause(); }
+    };
+    addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(draw)} },{passive:true});
+    addEventListener('resize',measure);
+    measure(); if(d.fonts&&d.fonts.ready) d.fonts.ready.then(measure);
+    stop.addEventListener('click',function(){ scrollTo({top:intro.offsetTop+travel+4,behavior:'smooth'}) });
+  } else {
+    stop.addEventListener('click',function(){ film.scrollIntoView() });
+  }
+
+  if('IntersectionObserver' in window){
+    // stop the reel once it is off screen
+    new IntersectionObserver(function(e){ if(!e[0].isIntersecting){ if(loud) quiet(); reel.pause() } else if(!calm&&first.style.visibility==='hidden') run() }).observe(stage);
+    // the type piece plays silently while it is on screen
+    if(!calm){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){
+        var v=e.target; if(e.isIntersecting){ if(v.muted){var p=v.play(); if(p&&p.catch)p.catch(function(){})} } else v.pause();
+      })},{threshold:.4});
+      [].forEach.call(d.querySelectorAll('[data-auto]'),function(v){io.observe(v)});
+    }
+  }
+})();
+</script>
+</body>
+</html>

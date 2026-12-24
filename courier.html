@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courier Ecosystem, Mert Agan</title>
+<meta name="description" content="UX case study by Mert Agan: one app for couriers who deliver for several platforms at once.">
+<link rel="canonical" href="https://www.mertagan.com/courier.html">
+<meta name="theme-color" content="#ffffff">
+<script src="theme.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%235B3DF5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,900&display=swap" rel="stylesheet">
+<style>
+/* Same sheet as the main page: white, black type, violet for focus only. Green and amber belong to the app. */
+:root{--bg:#fff;--surface:#fff;--ink:#111216;--muted:#6A6D76;--rule:#D9DADF;--green:#1D8541;--green-ink:#111216;--amber:#8A5A12;--stage:#E9ECE5;--red:#C2362B;--card:#fff;--dot:#5B3DF5;
+  --display:"Inter",Helvetica,Arial,sans-serif;--body:"Inter",Helvetica,Arial,sans-serif;color-scheme:light}
+/* dark follows the system; the switch in the header sets data-mode and wins */
+@media (prefers-color-scheme:dark){:root:not([data-mode="light"]){--bg:#14151A;--surface:#14151A;--ink:#F5F5F7;--muted:#9DA0AB;--rule:#30323B;--green:#3DB868;--green-ink:#F5F5F7;--amber:#E5AE5C;--red:#F08A80;--stage:#22242B;--card:#F0F0F0;--dot:#7C63FF;color-scheme:dark}}
+:root[data-mode="dark"]{--bg:#14151A;--surface:#14151A;--ink:#F5F5F7;--muted:#9DA0AB;--rule:#30323B;--green:#3DB868;--green-ink:#F5F5F7;--amber:#E5AE5C;--red:#F08A80;--stage:#22242B;--card:#F0F0F0;--dot:#7C63FF;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0}
+h2{font-size:clamp(1.6rem,2.9vw,2.6rem);line-height:1.1;letter-spacing:-.03em}
+p{margin:0}
+.wrap{padding-inline:clamp(18px,2.4vw,40px)}
+.col{max-width:44rem}
+section{padding-block:clamp(56px,7vw,110px);border-top:1px solid var(--ink)}
+section.wrap{margin-inline:clamp(18px,2.4vw,40px);padding-inline:0}
+.stack{display:flex;flex-direction:column;gap:16px}
+a{color:inherit;text-underline-offset:.2em}
+a:hover,.mode:hover{color:var(--dot)}
+:focus-visible{outline:2px solid var(--dot);outline-offset:3px}
+.mode{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.byline .mode{margin-left:28px;color:var(--ink)}
+.byline .mode:hover{color:var(--dot)}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:28px}
+.byline{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.byline strong{color:var(--ink);font-weight:500}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding:44px 0 56px}
+.hero h1{font-size:clamp(2.6rem,6.6vw,6.4rem);font-weight:500;line-height:.98;letter-spacing:-.045em}
+
+.lede{font-size:1.18rem;line-height:1.5;color:var(--ink);max-width:34ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:0;padding-top:20px;border-top:1px solid var(--rule)}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+.phones{display:flex;justify-content:center;align-items:flex-end;background:var(--stage);padding:32px 16px 0;overflow:hidden;min-width:0}
+.phones img{width:46%;min-width:0}
+.phones img:first-child{margin-right:-6%;transform:translateY(8%)}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:28px;padding:32px 0 40px}}
+</style>
+<header class="wrap top">
+  <div class="byline"><span><a href="index.html#ux">Mert Agan</a></span><span>Capstone, Humber Polytechnic, 2026<button class="mode" type="button" data-switch hidden></button></span></div>
+  <div class="hero">
+    <div class="stack" style="gap:22px">
+      <h1>Courier <span>Ecosystem</span></h1>
+      <p class="lede">One screen for couriers who run DoorDash, Uber Eats and Instacart at the same time, designed to be read at a glance and used with one gloved thumb.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Research, UX, UI, branding (solo)</dd></div>
+        <div><dt>Platform</dt><dd>Mobile app concept</dd></div>
+        <div><dt>Users</dt><dd>E-bike, scooter and car couriers</dd></div>
+        <div><dt>Setting</dt><dd>Downtown Toronto</dd></div>
+      </dl>
+    </div>
+    <div class="phones">
+      <img src="img/home.webp" alt="Home screen with a map and on/off toggles for DoorDash, Uber Eats and Instacart" width="451" height="731">
+      <img src="img/order.webp" alt="Incoming DoorDash order showing $14.50 payout, 3.8 km, 14 min, with large decline and accept buttons" width="564" height="732">
+    </div>
+  </div>
+</header>
+
+<style>
+.problem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.problem-grid article{border-top:1px solid var(--rule);padding-top:12px}
+.problem-grid h3{font-size:1.05rem;font-weight:500;margin-bottom:8px}
+.problem-grid p{font-size:.95rem;color:var(--muted)}
+@media (max-width:760px){.problem-grid{grid-template-columns:1fr}}
+</style>
+<section class="wrap">
+  <div class="col stack">
+    <h2>Couriers juggle three apps while riding through traffic</h2>
+    <p>Delivery apps are built for customers and restaurants. The courier gets what is left. To make a living wage, most run two or three apps at once and switch between them by hand, on a moving bike, against a countdown timer.</p>
+  </div>
+  <div class="problem-grid">
+    <article><h3>Multi-apping is the job</h3><p>One platform rarely fills a shift, so couriers keep several online and watch all of them.</p></article>
+    <article><h3>Every switch costs money</h3><p>A request that arrives while the wrong app is open is often gone before the courier gets to it.</p></article>
+    <article><h3>Eyes leave the road</h3><p>Small text, low contrast and tiny buttons pull attention away from traffic at exactly the wrong moment.</p></article>
+  </div>
+</section>
+
+<style>
+.persona{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.persona-card{background:var(--stage);padding:26px}
+.persona-card h3{font-size:1.5rem;letter-spacing:-.02em}
+.persona-card p{color:inherit;opacity:.8;font-size:.95rem;margin-top:6px}
+.persona-card .goal{margin-top:18px;padding-top:16px;border-top:1px solid rgba(128,128,128,.4);opacity:1}
+.pains{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.pains li{border-top:1px solid var(--rule);padding-top:10px}
+
+@media (max-width:760px){.persona{grid-template-columns:1fr}}
+</style>
+<section class="wrap">
+  <div class="persona">
+    <div class="persona-card">
+      <h3>Matt Warden, 37</h3>
+      <p>High-volume multi-app courier, e-bike and scooter, downtown Toronto.</p>
+      <p class="goal">Wants $28 or more an hour, less idle time between orders, and to get home in one piece.</p>
+    </div>
+    <div class="stack">
+      <h2>Who it is for</h2>
+      <ul class="pains">
+        <li>Misses delivery requests because switching apps by hand is too slow.</li>
+        <li>Fights small touch targets while wearing gloves.</li>
+        <li>Cannot compare what he is really earning across platforms.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:32px 0}
+.stat{border-top:1px solid var(--rule);padding-top:14px}
+.stat b{display:block;font:500 clamp(2.6rem,6vw,5rem)/1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-size:.95rem;color:var(--muted)}
+.qs{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;font-size:.95rem;color:var(--muted)}
+@media (max-width:620px){.stats{grid-template-columns:1fr}}
+</style>
+<section class="wrap">
+  <div class="col stack">
+    <h2>Interviews and a field survey with working couriers</h2>
+    <p>I ran semi-structured interviews and a short field survey with active gig couriers in downtown Toronto. The survey asked five things:</p>
+    <ol class="qs">
+      <li>How many platforms they keep online at once during a shift.</li>
+      <li>How often switching apps causes delays, missed orders or touch errors.</li>
+      <li>How easy it is to judge payout, distance and time inside the countdown.</li>
+      <li>Whether one dashboard with platform toggles would help.</li>
+      <li>Whether a combined view of earnings, hours and hourly rate would be useful.</li>
+    </ol>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>83%</b><span>run two or more delivery apps at the same time</span></div>
+    <div class="stat"><b>78%</b><span>have missed high-paying orders because of app switching</span></div>
+    <div class="stat"><b>75%</b><span>want one earnings tracker that compares their rate to the city average</span></div>
+  </div>
+  <div class="col stack">
+    <h3 style="font-size:1.15rem;font-weight:500">What already exists</h3>
+    <p><strong>Platform apps</strong> (DoorDash Driver, Uber Driver, Instacart Shopper) are walled gardens. They share no data with each other and give couriers no reason to stay organised across them.</p>
+    <p><strong>Tracking tools</strong> (Para, Maxymo, Gridwise) sit on top as overlays. They are cluttered, slow to sync and hard to use with one hand on the handlebars.</p>
+  </div>
+</section>
+
+<style>
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.principles article{border-top:1px solid var(--rule);padding-top:12px}
+.principles .n{font:700 .8rem/1 var(--display);color:var(--amber);letter-spacing:.08em}
+.principles h3{font-size:1.1rem;font-weight:500;margin:10px 0 8px}
+.principles p{font-size:.95rem;color:var(--muted)}
+@media (max-width:760px){.principles{grid-template-columns:1fr}}
+</style>
+<section class="wrap">
+  <div class="col stack">
+    <h2>Three rules every screen had to pass</h2>
+  </div>
+  <div class="principles">
+    <article><h3>One shift dashboard</h3><p>Every linked platform has its own on/off toggle on the home screen. Starting a shift is one tap.</p></article>
+    <article><h3>Readable in under a second</h3><p>An order card shows three things in large, high-contrast type: payout, distance and time.</p></article>
+    <article><h3>One thumb, with gloves on</h3><p>Accept and decline sit in the lower 40% of the screen and are as large as the layout allows.</p></article>
+  </div>
+</section>
+
+<style>
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;background:var(--stage);padding:28px 24px;margin-top:32px}
+.strip figure{margin:0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;align-items:center;min-width:0}
+.strip + .strip{margin-top:20px}
+.strip.three img{max-height:440px;width:auto}
+.strip figcaption{font-size:.82rem;color:var(--muted);text-align:center}
+.strip.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip.midfi img{}
+@media (max-width:760px){.strip,.strip.four,.strip.three{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px}.strip figure{flex:0 0 58%;scroll-snap-align:center}}
+</style>
+<section class="wrap">
+  <div class="col stack">
+    <h2>Structure first, in black and white</h2>
+    <p>The first prototype had no brand at all. It tested the flow: log in, connect platforms, start a shift, take an order, check earnings.</p>
+  </div>
+  <div class="strip midfi">
+    <figure><img src="img/mf-login.webp" alt="Mid-fidelity login screen" width="376" height="749" loading="lazy"><figcaption>Login</figcaption></figure>
+    <figure><img src="img/mf-main.webp" alt="Mid-fidelity main screen with map hotspots and start button" width="364" height="736" loading="lazy"><figcaption>Main</figcaption></figure>
+    <figure><img src="img/mf-order.webp" alt="Mid-fidelity order screen with payout and accept and decline buttons" width="309" height="607" loading="lazy"><figcaption>Order</figcaption></figure>
+    <figure><img src="img/mf-dock.webp" alt="Mid-fidelity platform dock with toggles" width="368" height="740" loading="lazy"><figcaption>Platform dock</figcaption></figure>
+    <figure><img src="img/mf-profile.webp" alt="Mid-fidelity profile with hours, earnings and hourly rate" width="368" height="740" loading="lazy"><figcaption>Profile</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.tests{width:100%;border-collapse:collapse;margin-top:32px;font-size:.93rem;min-width:720px}
+.tests th{text-align:left;font:400 .93rem/1.2 var(--body);color:var(--muted);padding:0 14px 10px 0;border-bottom:1px solid var(--ink)}
+.tests td{padding:16px 14px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tests td:first-child{font-weight:500;white-space:nowrap}
+.tests q{quotes:"\201C" "\201D";color:var(--muted)}
+.scroll{overflow-x:auto}
+.pill{white-space:nowrap}
+.pill.crit{color:var(--red)}.pill.med{color:var(--amber)}.pill.low{color:var(--muted)}.pill.ok{color:var(--green-ink)}
+</style>
+<section class="wrap">
+  <div class="col stack">
+    <h2>What couriers said, and what changed</h2>
+    <p>I tested six scenarios, one per flow. The critical finding was on the order screen: the information was easy to read, but the buttons were too small to hit with gloves.</p>
+  </div>
+  <div class="scroll">
+  <table class="tests">
+    <thead><tr><th>Flow</th><th>What I heard</th><th>Severity</th><th>What I changed</th></tr></thead>
+    <tbody>
+      <tr><td>Order acceptance</td><td><q>The $14.50 payout and countdown timer bar are extremely easy to read at a glance. However, accept and decline touch zones need to be massive for e-bike gloves.</q></td><td><span class="pill crit">Critical</span></td><td>Enlarged the touch targets. Decline and accept now span the lower third of the screen.</td></tr>
+      <tr><td>Platform dock</td><td><q>Seeing all delivery app logos in one grid makes adding new accounts intuitive, but the white background block behind logos looks slightly detached.</q></td><td><span class="pill med">Medium</span></td><td>Blended the icon backgrounds into the surface cards.</td></tr>
+      <tr><td>Login</td><td><q>Input boxes need high contrast when operating under direct sunlight.</q></td><td><span class="pill low">Low</span></td><td>Added high-contrast borders to the email and password fields for outdoor glare.</td></tr>
+      <tr><td>Dashboard</td><td><q>The toggle switches make it super clear which apps are active before tapping start.</q></td><td><span class="pill ok">Positive</span></td><td>Kept the green for connected, grey for disconnected state as is.</td></tr>
+      <tr><td>Platform sign-in</td><td><q>Logging into UberEats directly inside the dock feels secure and familiar.</q></td><td><span class="pill ok">Positive</span></td><td>Kept the native Google and Apple sign-in buttons.</td></tr>
+      <tr><td>Profile and stats</td><td><q>Tracking active hours alongside efficiency rate helps me evaluate if my shift was profitable.</q></td><td><span class="pill ok">High value</span></td><td>Added platform filters so a courier can isolate one platform's performance.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="col stack">
+    <h2>Connect once, then run the shift from one screen</h2>
+    <p>A courier signs in to each delivery account a single time. After that, platforms are switched on and off with one toggle.</p>
+  </div>
+  <div class="strip four">
+    <figure><img src="img/step1.webp" alt="Empty platform dock with an add new platform button" width="506" height="820" loading="lazy"><figcaption>1. Add a platform</figcaption></figure>
+    <figure><img src="img/step2.webp" alt="Grid of delivery platform logos to choose from" width="506" height="820" loading="lazy"><figcaption>2. Choose it</figcaption></figure>
+    <figure><img src="img/step3.webp" alt="Sign-in screen for the chosen platform" width="505" height="820" loading="lazy"><figcaption>3. Sign in once</figcaption></figure>
+    <figure><img src="img/step4.webp" alt="Platform dock listing DoorDash, Uber Eats and Instacart with toggles" width="506" height="820" loading="lazy"><figcaption>4. Toggle on or off</figcaption></figure>
+  </div>
+  <div class="strip three">
+    <figure><img src="img/home.webp" alt="Home screen with map and platform toggles" width="451" height="731" loading="lazy"><figcaption>Home: pick platforms, press start</figcaption></figure>
+    <figure><img src="img/order.webp" alt="Order screen with route map, $14.50 payout, vehicle switcher, decline and accept" width="564" height="732" loading="lazy"><figcaption>Order: payout, distance, time, then decide</figcaption></figure>
+    <figure><img src="img/profile.webp" alt="Profile showing 6.5 hours, $185 earned, $28.50 an hour and a weekly earnings chart with platform filters" width="640" height="803" loading="lazy"><figcaption>Profile: hours, earnings and hourly rate</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.brand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.logo-box{background:var(--card);border:1px solid var(--rule);padding:36px;display:flex;justify-content:center}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.sw{flex:1 1 90px;font-size:.8rem;color:var(--muted)}
+.sw i{display:block;height:56px;border:1px solid var(--rule);margin-bottom:6px}
+.logo-box img{min-width:0;width:100%}
+@media (max-width:760px){.brand{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap">
+  <div class="brand">
+    <div class="logo-box"><img src="img/logo.webp" alt="Courier Ecosystem logo: a C and E emblem beside the name" width="640" height="202" loading="lazy" style="max-width:340px"></div>
+    <div class="stack">
+      <h2>A C that pulls several streams into one</h2>
+      <p>The emblem stands for multiple platform feeds converging. Green means connected and go. Amber is saved for decisions, such as decline.</p>
+      <div class="swatches">
+        <div class="sw"><i style="background:#1D8541"></i>Green</div>
+        <div class="sw"><i style="background:#D89233"></i>Amber</div>
+        <div class="sw"><i style="background:#ECECEC"></i>Light grey</div>
+        <div class="sw"><i style="background:#FFFFFF"></i>White</div>
+      </div>
+      <p style="font-size:.92rem;color:var(--muted)">Type: Helvetica Neue LT Pro, Medium for headers and Thin for labels.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.next h3{font-size:1.05rem;font-weight:500;margin-bottom:6px}
+.next p{font-size:.95rem;color:var(--muted)}
+footer{padding-block:36px 56px;border-top:1px solid var(--rule);font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:760px){.next{grid-template-columns:1fr}}
+</style>
+<section class="wrap">
+  <div class="col stack">
+    <h2>Where it goes from here</h2>
+  </div>
+  <div class="next">
+    <div><h3>Voice actions</h3><p>Say "accept" or "decline" so hands never leave the bars.</p></div>
+    <div><h3>More platforms</h3><p>Direct account linking for regional services such as SkipTheDishes.</p></div>
+    <div><h3>Route filters</h3><p>Couriers set preferred zones, a minimum dollar per kilometre and a maximum package weight.</p></div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span><a href="index.html#ux">Back to all work</a></span>
+  <span>contact@mertagan.com</span>
+</footer>
+
+</body>
+</html>
