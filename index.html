@@ -313,6 +313,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .end .mail{display:block;font-weight:500;font-size:clamp(1.55rem,6.6vw,7rem);line-height:1.05;letter-spacing:-.045em;text-decoration:none;margin-left:-.04em}
 .end .mode{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .end div{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:clamp(20px,3vw,44px)}
+/* resume: a dark circle opens from the link, the page slides up into it */
+.cv-box{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:#fff;overflow:auto;overscroll-behavior:contain}
+.cv-box::backdrop{background:none}
+.cv-box::before{content:"";position:fixed;inset:0;background:#14151A;clip-path:circle(0 at var(--x,50%) var(--y,100%));transition:clip-path .55s cubic-bezier(.6,0,.2,1)}
+.cv-box.open::before{clip-path:circle(150vmax at var(--x,50%) var(--y,100%))}
+.cv-bar{position:sticky;top:0;left:0;z-index:2;display:flex;gap:28px;width:100%;padding:18px var(--m);background:#14151A;opacity:0;transition:opacity .25s}
+.cv-bar a{margin-right:auto}
+.cv-bar button{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.cv-bar a:hover,.cv-bar button:hover{color:#A897FF}
+.cv-page{position:relative;display:block;width:min(880px,100% - 2*var(--m));margin:0 auto var(--m);background:#fff;transform:translateY(45vh);opacity:0;transition:transform .35s cubic-bezier(.5,0,.9,.4),opacity .25s}
+.cv-box.open .cv-bar{opacity:1;transition:opacity .3s .35s}
+.cv-box.open .cv-page{transform:none;opacity:1;transition:transform .75s cubic-bezier(.16,1,.3,1) .16s,opacity .25s .16s}
+@media (max-width:760px){.cv-page{cursor:zoom-in}.cv-page.big{width:880px;margin-inline:0;cursor:zoom-out}}
+@media (prefers-reduced-motion:reduce){.cv-box::before,.cv-box *{transition:none!important}}
 </style>
 <section class="part" id="about">
   <h2>About</h2>
@@ -338,8 +352,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 <footer class="end" id="contact">
   <a class="mail" href="mailto:contact@mertagan.com">contact@mertagan.com</a>
-  <div><a href="Mert-Agan-Resume.pdf">Resume, PDF</a><a href="#intro">Back to top</a><button class="mode" type="button" data-switch="mode" hidden></button></div>
+  <div><a id="cvlink" href="Mert-Agan-Resume.pdf">Resume, PDF</a><a href="#intro">Back to top</a><button class="mode" type="button" data-switch="mode" hidden></button></div>
 </footer>
+
+<dialog class="cv-box" id="cvbox" aria-label="Resume">
+  <div class="cv-bar"><a href="Mert-Agan-Resume.pdf" download>Download PDF</a><button id="cvclose" type="button" autofocus>Close</button></div>
+  <img class="cv-page" id="cvpage" loading="lazy" src="img/resume.webp" width="1870" height="2420" alt="Mert Agan’s resume, one page. The same text is in the PDF download.">
+</dialog>
 
 <script>
 (function(){
@@ -397,6 +416,33 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     stop.addEventListener('click',function(){ scrollTo({top:intro.offsetTop+travel+4,behavior:'smooth'}) });
   } else {
     stop.addEventListener('click',function(){ film.scrollIntoView() });
+  }
+
+  // resume: opens over the page; the PDF stays one click away, and is what opens without script
+  var cvlink=$('cvlink'), box=$('cvbox'), page=$('cvpage'), root=d.documentElement, shutting=0;
+  if(box.showModal){
+    var openCv=function(){
+      if(box.open) return;
+      var b=cvlink.getBoundingClientRect(), gap=innerWidth-root.clientWidth;
+      box.style.setProperty('--x',(b.left+b.width/2)+'px'); box.style.setProperty('--y',(b.top+b.height/2)+'px');
+      root.style.overflow='hidden'; d.body.style.paddingRight=gap+'px';
+      box.showModal(); box.scrollTop=0; box.getBoundingClientRect(); box.classList.add('open');
+    };
+    var closeCv=function(){
+      if(!box.open||shutting) return;
+      box.classList.remove('open'); shutting=setTimeout(function(){ box.close() },calm?0:520);
+    };
+    box.addEventListener('close',function(){
+      clearTimeout(shutting); shutting=0; box.classList.remove('open'); page.classList.remove('big');
+      root.style.overflow=''; d.body.style.paddingRight='';
+    });
+    cvlink.addEventListener('pointerenter',function(){ page.loading='eager' });
+    cvlink.addEventListener('click',function(e){ if(e.ctrlKey||e.metaKey||e.shiftKey) return; e.preventDefault(); page.loading='eager'; openCv() });
+    box.addEventListener('cancel',function(e){ e.preventDefault(); closeCv() });
+    box.addEventListener('click',function(e){
+      if(e.target===page){ if(innerWidth<=760) page.classList.toggle('big'); }
+      else if(!e.target.closest('a')) closeCv();
+    });
   }
 
   // FocusFlow: the still screens swap for the live Figma prototype, loaded only when asked for
