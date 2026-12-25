@@ -12,6 +12,10 @@
 <meta property="og:url" content="https://www.mertagan.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://www.mertagan.com/img/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mert Agan. Motion Graphics, Brand and UX Designer">
 <meta name="theme-color" content="#ffffff">
 <script src="theme.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%235B3DF5'/%3E%3C/svg%3E">
@@ -251,6 +255,16 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .phones img{width:auto;height:auto;min-width:0}
 .phones.three img{flex:var(--a) 1 0;max-width:calc(var(--a)*520px)}
 .phones.four img{width:21%}
+.phones[data-proto]{position:relative}
+.js .phones[data-proto]{cursor:pointer}
+.phones iframe{display:block;width:100%;height:min(860px,86vh);height:min(860px,86svh);border:0}
+.phones.live{display:block;padding:0;background:#000;cursor:auto}
+.phones.live img,.phones.live .try{display:none}
+.try{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);padding:.55em .9em .6em}
+.try:hover{background:var(--dot);color:#fff}
+.swap{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.swap:hover{color:var(--dot)}
+@media (max-width:760px){.try{display:none}}
 </style>
 <section class="part" id="ux">
   <h2>UX</h2>
@@ -273,13 +287,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="cap">
       <h3>FocusFlow</h3>
       <p>A focus timer and task list in one app.</p>
-      <p><a style="color:var(--ink)" target="_blank" rel="noopener" href="https://www.figma.com/proto/H4P6bllVZSdaG3ec8FhibA/FocusFlow?node-id=1-2&amp;t=LeAhwjEiux3aAPjR-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A2">Try the prototype in Figma</a></p>
+      <p style="color:var(--ink)"><button class="swap" id="swap" type="button" hidden>Try the prototype</button></p>
+      <p><a target="_blank" rel="noopener" href="https://www.figma.com/proto/H4P6bllVZSdaG3ec8FhibA/FocusFlow?node-id=1-2&amp;t=LeAhwjEiux3aAPjR-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A2">Open it in Figma</a></p>
     </div>
-    <div class="phones four">
+    <div class="phones four" id="focusflow" data-proto="https://embed.figma.com/proto/H4P6bllVZSdaG3ec8FhibA/FocusFlow?node-id=1-2&amp;starting-point-node-id=1%3A2&amp;page-id=0%3A1&amp;scaling=contain&amp;content-scaling=fixed&amp;footer=false&amp;viewport-controls=false&amp;hide-ui=1&amp;embed-host=mertagan">
       <img loading="lazy" src="img/ff-home.webp" width="632" height="1292" alt="FocusFlow home">
       <img loading="lazy" src="img/ff-focus.webp" width="632" height="1292" alt="FocusFlow focus mode">
       <img loading="lazy" src="img/ff-tasks.webp" width="632" height="1292" alt="FocusFlow tasks">
       <img loading="lazy" src="img/ff-stats.webp" width="632" height="1292" alt="FocusFlow statistics">
+      <button class="try" id="try" type="button" hidden>Try the prototype</button>
     </div>
   </article>
 </section>
@@ -382,6 +398,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   } else {
     stop.addEventListener('click',function(){ film.scrollIntoView() });
   }
+
+  // FocusFlow: the still screens swap for the live Figma prototype, loaded only when asked for
+  var ff=$('focusflow'), swap=$('swap'), tryit=$('try'), frame=null;
+  d.documentElement.classList.add('js'); swap.hidden=tryit.hidden=false;
+  function live(on){
+    if(on&&!frame){
+      frame=d.createElement('iframe'); frame.title='FocusFlow prototype'; frame.allowFullscreen=true;
+      frame.src=ff.getAttribute('data-proto'); ff.appendChild(frame);
+    } else if(!on&&frame){ ff.removeChild(frame); frame=null; }
+    ff.classList.toggle('live',on); swap.textContent=on?'Back to the screens':'Try the prototype';
+    if(on) ff.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});
+  }
+  ff.addEventListener('click',function(){ if(!frame) live(true) });
+  swap.addEventListener('click',function(){ live(!frame) });
 
   if('IntersectionObserver' in window){
     // stop the reel once it is off screen
