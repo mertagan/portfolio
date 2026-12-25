@@ -106,6 +106,29 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .c4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .c5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .sheet{background:var(--stage);gap:0}
+.prog{container-type:inline-size;background:#F0F0F0;color:#111216;filter:var(--sheet)}
+.facs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 8px;padding:clamp(18px,2vw,30px)}
+.fac{grid-column:1/-1;border-top:3px solid var(--c);padding-top:8px}
+.fac.half{grid-column:span 6}
+.fac.one{grid-column:span 3}
+.fac h4{margin:0;font-weight:500;font-size:15px;line-height:1.3}
+.fac ul{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.fac.half ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fac.one ul{grid-template-columns:minmax(0,1fr)}
+.fac li{position:relative;font-size:12px;line-height:1.3;color:#565962}
+.fac i{display:block;width:min(100%,60px);aspect-ratio:1;margin-left:-4px;background:url(img/icons.svg) calc(var(--x)*100%/9) calc(var(--y)*100%/5)/1000% 600%}
+.fac span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@container (min-width:560px){
+  .facs{grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-flow:dense}
+  .facs .fac{grid-column:span var(--b)}
+  .facs .fac ul{grid-template-columns:repeat(var(--b),minmax(0,1fr))}
+}
+@container (min-width:860px){
+  .facs{grid-template-columns:repeat(11,minmax(0,1fr));grid-auto-flow:row;row-gap:30px}
+  .facs .fac{grid-column:span var(--a)}
+  .facs .fac ul{grid-template-columns:repeat(var(--a),minmax(0,1fr))}
+  .fac span{position:static;display:block;width:auto;height:auto;clip-path:none;overflow:visible;white-space:normal;margin-top:6px}
+}
 @media (max-width:760px){
   .job{grid-template-columns:minmax(0,1fr)}
   .cap{position:static;max-width:60ch}
@@ -204,9 +227,142 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <article class="job">
     <div class="cap">
       <h3>Program icons</h3>
-      <p>An icon for every faculty and program at Yeditepe, in the faculty colours.</p>
+      <p>Sixty icons for the programs at Yeditepe, grouped by faculty. Each faculty keeps its own colour.</p>
     </div>
-    <img loading="lazy" style="filter:var(--sheet)" src="img/icons.webp" width="1700" height="1020" alt="Sixty line icons, from nutrition to dentistry">
+    <div class="prog">
+      <div class="facs">
+        <div class="fac" style="--a:10;--b:7;--c:#F16533">
+          <h4>Engineering</h4>
+          <ul>
+            <li><i style="--x:3;--y:0"></i><span>Computer</span></li>
+            <li><i style="--x:4;--y:0"></i><span>Biomedical</span></li>
+            <li><i style="--x:5;--y:0"></i><span>Electrical and Electronics</span></li>
+            <li><i style="--x:6;--y:0"></i><span>Industrial and Systems</span></li>
+            <li><i style="--x:7;--y:0"></i><span>Genetics and Bio&shy;engineering</span></li>
+            <li><i style="--x:8;--y:0"></i><span>Food</span></li>
+            <li><i style="--x:9;--y:0"></i><span>Civil</span></li>
+            <li><i style="--x:0;--y:1"></i><span>Chemical</span></li>
+            <li><i style="--x:1;--y:1"></i><span>Mechanical</span></li>
+            <li><i style="--x:2;--y:1"></i><span>Materials Science and Nano&shy;technology</span></li>
+          </ul>
+        </div>
+        <div class="fac" style="--a:11;--b:7;--c:#8ED4DC">
+          <h4>Arts and Sciences</h4>
+          <ul>
+            <li><i style="--x:7;--y:1"></i><span>Anthro&shy;pology</span></li>
+            <li><i style="--x:8;--y:1"></i><span>Translation Studies</span></li>
+            <li><i style="--x:9;--y:1"></i><span>Philosophy</span></li>
+            <li><i style="--x:0;--y:2"></i><span>Physics</span></li>
+            <li><i style="--x:1;--y:2"></i><span>English Language and Literature</span></li>
+            <li><i style="--x:2;--y:2"></i><span>Mathe&shy;matics</span></li>
+            <li><i style="--x:3;--y:2"></i><span>Psychology</span></li>
+            <li><i style="--x:4;--y:2"></i><span>Sociology</span></li>
+            <li><i style="--x:5;--y:2"></i><span>History</span></li>
+            <li><i style="--x:6;--y:2"></i><span>Turkish Language and Literature</span></li>
+            <li><i style="--x:7;--y:2"></i><span>Russian Language and Literature</span></li>
+          </ul>
+        </div>
+        <div class="fac" style="--a:7;--b:7;--c:#F5AC25">
+          <h4>Commerce</h4>
+          <ul>
+            <li><i style="--x:3;--y:3"></i><span>Information Systems and Tech&shy;nologies</span></li>
+            <li><i style="--x:4;--y:3"></i><span>E‑Commerce and Technology Manage&shy;ment</span></li>
+            <li><i style="--x:5;--y:3"></i><span>Tourism and Hotel Manage&shy;ment</span></li>
+            <li><i style="--x:6;--y:3"></i><span>Inter&shy;national Finance</span></li>
+            <li><i style="--x:7;--y:3"></i><span>Inter&shy;national Logistics and Transpor&shy;tation</span></li>
+            <li><i style="--x:8;--y:3"></i><span>Inter&shy;national Trade and Business</span></li>
+            <li><i style="--x:9;--y:3"></i><span>Manage&shy;ment Information Systems</span></li>
+          </ul>
+        </div>
+        <div class="fac" style="--a:4;--b:4;--c:#227B87">
+          <h4>Architecture</h4>
+          <ul>
+            <li><i style="--x:3;--y:1"></i><span>Industrial Design</span></li>
+            <li><i style="--x:4;--y:1"></i><span>Interior Archi&shy;tecture</span></li>
+            <li><i style="--x:5;--y:1"></i><span>Urban Design and Landscape Archi&shy;tecture</span></li>
+            <li><i style="--x:6;--y:1"></i><span>Archi&shy;tecture</span></li>
+          </ul>
+        </div>
+        <div class="fac" style="--a:5;--b:5;--c:#F3CF4A">
+          <h4>Economics and Administrative Sciences</h4>
+          <ul>
+            <li><i style="--x:3;--y:4"></i><span>Economics</span></li>
+            <li><i style="--x:4;--y:4"></i><span>Business Adminis&shy;tration</span></li>
+            <li><i style="--x:5;--y:4"></i><span>Public Adminis&shy;tration</span></li>
+            <li><i style="--x:6;--y:4"></i><span>Political Science and Inter&shy;national Relations</span></li>
+            <li><i style="--x:7;--y:4"></i><span>Inter&shy;national Business Manage&shy;ment</span></li>
+          </ul>
+        </div>
+        <div class="fac" style="--a:5;--b:5;--c:#D12134">
+          <h4>Communication</h4>
+          <ul>
+            <li><i style="--x:8;--y:2"></i><span>Journalism</span></li>
+            <li><i style="--x:9;--y:2"></i><span>Visual Commu&shy;nication Design</span></li>
+            <li><i style="--x:0;--y:3"></i><span>Public Relations and Publicity</span></li>
+            <li><i style="--x:1;--y:3"></i><span>Radio, Television and Cinema</span></li>
+            <li><i style="--x:2;--y:3"></i><span>Advertising Design and Commu&shy;nication</span></li>
+          </ul>
+        </div>
+        <div class="fac" style="--a:5;--b:5;--c:#7F4C4D">
+          <h4>Fine Arts</h4>
+          <ul>
+            <li><i style="--x:1;--y:5"></i><span>Gastronomy and Culinary Arts</span></li>
+            <li><i style="--x:2;--y:5"></i><span>Graphic Design</span></li>
+            <li><i style="--x:3;--y:5"></i><span>Fashion and Textile Design</span></li>
+            <li><i style="--x:4;--y:5"></i><span>Painting</span></li>
+            <li><i style="--x:5;--y:5"></i><span>Theatre</span></li>
+          </ul>
+        </div>
+        <div class="fac half" style="--a:3;--b:3;--c:#C1B438">
+          <h4>Health Sciences</h4>
+          <ul>
+            <li><i style="--x:0;--y:0"></i><span>Nutrition and Dietetics</span></li>
+            <li><i style="--x:1;--y:0"></i><span>Physio&shy;therapy and Rehabili&shy;tation</span></li>
+            <li><i style="--x:2;--y:0"></i><span>Nursing</span></li>
+          </ul>
+        </div>
+        <div class="fac half" style="--a:3;--b:3;--c:#7AC8E1">
+          <h4>Education</h4>
+          <ul>
+            <li><i style="--x:8;--y:4"></i><span>Primary Mathe&shy;matics Teaching</span></li>
+            <li><i style="--x:9;--y:4"></i><span>English Language Teaching</span></li>
+            <li><i style="--x:0;--y:5"></i><span>Guidance and Psycho&shy;logical Counsel&shy;ling</span></li>
+          </ul>
+        </div>
+        <div class="fac" style="--a:3;--b:3;--c:#1B75BB">
+          <h4>Applied Sciences</h4>
+          <ul>
+            <li><i style="--x:0;--y:4"></i><span>Real Estate Develop&shy;ment and Manage&shy;ment</span></li>
+            <li><i style="--x:1;--y:4"></i><span>Customs Manage&shy;ment</span></li>
+            <li><i style="--x:2;--y:4"></i><span>Human Resources Manage&shy;ment</span></li>
+          </ul>
+        </div>
+        <div class="fac one" style="--a:1;--b:1;--c:#5F3C5A">
+          <h4>Law</h4>
+          <ul>
+            <li><i style="--x:6;--y:5"></i></li>
+          </ul>
+        </div>
+        <div class="fac one" style="--a:1;--b:1;--c:#219045">
+          <h4>Medicine</h4>
+          <ul>
+            <li><i style="--x:7;--y:5"></i></li>
+          </ul>
+        </div>
+        <div class="fac one" style="--a:1;--b:1;--c:#A47A78">
+          <h4>Dentistry</h4>
+          <ul>
+            <li><i style="--x:8;--y:5"></i></li>
+          </ul>
+        </div>
+        <div class="fac one" style="--a:1;--b:1;--c:#88C55A">
+          <h4>Pharmacy</h4>
+          <ul>
+            <li><i style="--x:9;--y:5"></i></li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </article>
 
   <article class="job">
