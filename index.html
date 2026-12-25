@@ -7,7 +7,7 @@
 <link rel="canonical" href="https://www.mertagan.com/">
 <meta name="description" content="Mert Agan is a motion graphics, brand and UX designer in Toronto.">
 <meta property="og:title" content="Mert Agan, Motion Graphics, Brand and UX Designer">
-<meta property="og:description" content="Reel, motion, brand and print, and UX work. Toronto.">
+<meta property="og:description" content="Reel, motion graphics, brand and print, and UX work. Toronto.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.mertagan.com/">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,7 +50,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .intro{position:relative}
 .stage{position:relative;overflow:hidden;background:var(--paper)}
 .top{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding:var(--m)}
-.top nav{display:flex;align-items:flex-start;gap:clamp(14px,1.8vw,28px)}
+.top nav{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px clamp(12px,1.8vw,28px);white-space:nowrap}
+@media (max-width:480px){.top nav{font-size:14px;line-height:24px}.top nav .mode{margin-left:0}}
+@media (max-width:389px){.top nav{font-size:13px;gap:6px 9px}}
 .top a{text-decoration:none}
 .mode:hover{color:var(--dot)}
 .top .mode{margin-left:clamp(4px,1.8vw,28px)}
@@ -79,7 +81,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="stage" id="stage">
     <header class="top" id="top">
       <p>Motion Graphics, Brand and UX Designer<br>Toronto</p>
-      <nav aria-label="Main"><a href="#motion">Motion</a><a href="#brand">Brand</a><a href="#ux">UX</a><a href="#about">About</a><a href="#contact">Contact</a><button class="mode" type="button" data-switch hidden></button></nav>
+      <nav aria-label="Main"><a href="#motion">Motion graphics</a><a href="#brand">Brand</a><a href="#ux">UX</a><a href="#about">About</a><a href="#contact">Contact</a><button class="mode" type="button" data-switch hidden></button></nav>
     </header>
     <h1 class="name" id="name">Mert Agan<button class="stop" id="stop" type="button" aria-label="Go to the reel"></button></h1>
     <div class="film" id="film">
@@ -138,7 +140,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </style>
 <main>
 <section class="part" id="motion">
-  <h2>Motion</h2>
+  <h2>Motion graphics</h2>
 
   <article class="job">
     <div class="cap">
