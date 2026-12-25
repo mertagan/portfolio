@@ -255,6 +255,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .phones img{width:auto;height:auto;min-width:0}
 .phones.three img{flex:var(--a) 1 0;max-width:calc(var(--a)*520px)}
 .phones.four img{width:21%}
+.phones.watch{gap:clamp(10px,2.6vw,48px)}
+.phones.watch img{width:min(21%,300px)}
 .phones[data-proto]{position:relative}
 .js .phones[data-proto]{cursor:pointer}
 .phones iframe{display:block;width:100%;height:min(860px,86vh);height:min(860px,86svh);border:0}
@@ -287,15 +289,31 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <div class="cap">
       <h3>FocusFlow</h3>
       <p>A focus timer and task list in one app.</p>
-      <p style="color:var(--ink)"><button class="swap" id="swap" type="button" hidden>Try the prototype</button></p>
+      <p style="color:var(--ink)"><button class="swap" type="button" hidden>Try the prototype</button></p>
       <p><a target="_blank" rel="noopener" href="https://www.figma.com/proto/H4P6bllVZSdaG3ec8FhibA/FocusFlow?node-id=1-2&amp;t=LeAhwjEiux3aAPjR-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=1%3A2">Open it in Figma</a></p>
     </div>
-    <div class="phones four" id="focusflow" data-proto="https://embed.figma.com/proto/H4P6bllVZSdaG3ec8FhibA/FocusFlow?node-id=1-2&amp;starting-point-node-id=1%3A2&amp;page-id=0%3A1&amp;scaling=contain&amp;content-scaling=fixed&amp;footer=false&amp;viewport-controls=false&amp;hide-ui=1&amp;embed-host=mertagan">
+    <div class="phones four" data-name="FocusFlow" data-proto="https://embed.figma.com/proto/H4P6bllVZSdaG3ec8FhibA/FocusFlow?node-id=1-2&amp;starting-point-node-id=1%3A2&amp;page-id=0%3A1&amp;scaling=contain&amp;content-scaling=fixed&amp;footer=false&amp;viewport-controls=false&amp;hide-ui=1&amp;embed-host=mertagan">
       <img loading="lazy" src="img/ff-home.webp" width="632" height="1292" alt="FocusFlow home">
       <img loading="lazy" src="img/ff-focus.webp" width="632" height="1292" alt="FocusFlow focus mode">
       <img loading="lazy" src="img/ff-tasks.webp" width="632" height="1292" alt="FocusFlow tasks">
       <img loading="lazy" src="img/ff-stats.webp" width="632" height="1292" alt="FocusFlow statistics">
-      <button class="try" id="try" type="button" hidden>Try the prototype</button>
+      <button class="try" type="button" hidden>Try the prototype</button>
+    </div>
+  </article>
+
+  <article class="job">
+    <div class="cap">
+      <h3>Health tracker for Apple Watch</h3>
+      <p>Heart rate, steps and water on the wrist, with walking time, speed and calories one tap further in. The pulse and the glass both animate.</p>
+      <p style="color:var(--ink)"><button class="swap" type="button" hidden>Try the prototype</button></p>
+      <p><a target="_blank" rel="noopener" href="https://www.figma.com/proto/L8Ec43Na3qsndpRVbDRL7u/Untitled?page-id=0%3A1&amp;node-id=2-16&amp;starting-point-node-id=2%3A16&amp;scaling=contain&amp;content-scaling=fixed">Open it in Figma</a></p>
+    </div>
+    <div class="phones watch" data-name="Watch app" data-proto="https://embed.figma.com/proto/L8Ec43Na3qsndpRVbDRL7u/Untitled?node-id=2-16&amp;starting-point-node-id=2%3A16&amp;page-id=0%3A1&amp;scaling=contain&amp;content-scaling=fixed&amp;footer=false&amp;viewport-controls=false&amp;hide-ui=1&amp;embed-host=mertagan">
+      <img loading="lazy" src="img/watch-face.webp" width="664" height="1130" alt="Watch face with shortcuts in the centre dial">
+      <img loading="lazy" src="img/watch-heart.webp" width="664" height="1130" alt="Heartbeat screen, 68 bpm, with a pulse line running through the heart">
+      <img loading="lazy" src="img/watch-tracking.webp" width="664" height="1130" alt="Tracking screen: 12649 steps with a chart, walking time, average speed and calories">
+      <img loading="lazy" src="img/watch-water.webp" width="664" height="1130" alt="Water screen, a glass filled to 2 of 8 cups">
+      <button class="try" type="button" hidden>Try the prototype</button>
     </div>
   </article>
 </section>
@@ -445,19 +463,22 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     });
   }
 
-  // FocusFlow: the still screens swap for the live Figma prototype, loaded only when asked for
-  var ff=$('focusflow'), swap=$('swap'), tryit=$('try'), frame=null;
-  d.documentElement.classList.add('js'); swap.hidden=tryit.hidden=false;
-  function live(on){
-    if(on&&!frame){
-      frame=d.createElement('iframe'); frame.title='FocusFlow prototype'; frame.allowFullscreen=true;
-      frame.src=ff.getAttribute('data-proto'); ff.appendChild(frame);
-    } else if(!on&&frame){ ff.removeChild(frame); frame=null; }
-    ff.classList.toggle('live',on); swap.textContent=on?'Back to the screens':'Try the prototype';
-    if(on) ff.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});
-  }
-  ff.addEventListener('click',function(){ if(!frame) live(true) });
-  swap.addEventListener('click',function(){ live(!frame) });
+  // app prototypes: the still screens swap for the live Figma one, loaded only when asked for
+  root.classList.add('js');
+  [].forEach.call(d.querySelectorAll('[data-proto]'),function(panel){
+    var swap=panel.parentNode.querySelector('.swap'), frame=null;
+    swap.hidden=panel.querySelector('.try').hidden=false;
+    function live(on){
+      if(on&&!frame){
+        frame=d.createElement('iframe'); frame.title=panel.getAttribute('data-name')+' prototype'; frame.allowFullscreen=true;
+        frame.src=panel.getAttribute('data-proto'); panel.appendChild(frame);
+      } else if(!on&&frame){ panel.removeChild(frame); frame=null; }
+      panel.classList.toggle('live',on); swap.textContent=on?'Back to the screens':'Try the prototype';
+      if(on) panel.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});
+    }
+    panel.addEventListener('click',function(){ if(!frame) live(true) });
+    swap.addEventListener('click',function(){ live(!frame) });
+  });
 
   if('IntersectionObserver' in window){
     // stop the reel once it is off screen
